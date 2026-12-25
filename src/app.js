@@ -108,8 +108,8 @@ async function file({ checker, built }, hash, name, again = false) {
   const app = checker.apps[found[0].index];
   const { version } = found[0];
   // Python 3.14 3.14.9 -> Python 3.14.9
-  const name = title(app).replace(/\s+(\d+(?:\.\d+)*)$/, (all, digits) => version.startsWith(digits) ? '' : all);
-  return card('good', `This is ${name} ${version}`,
+  const program = title(app).replace(/\s+(\d+(?:\.\d+)*)$/, (all, digits) => version.startsWith(digits) ? '' : all);
+  return card('good', `This is ${program} ${version}`,
     p('The file is identical to the one in the lists', app.s ? ', whose listed site is ' : '', app.s ? bold(siteOf(app)) : '', '. Nobody has changed it on the way.'), print);
 }
 
