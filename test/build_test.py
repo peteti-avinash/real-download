@@ -47,8 +47,9 @@ class Build(unittest.TestCase):
             self.assertEqual(PLACES.of(url), place, url)
 
     def test_official_sites(self):
-        found, _ = b.build([], [], PLACES, {"add": [["Zip", "https://zip.org/"], ["Zap", "https://zap.org/"]]}, official=[("ZIP", "https://zip.app/"), ("Zap", "https://www.zap.org/x"), ("New", "https://github.com/New/New")])
-        self.assertEqual({a["n"]: a["s"] for a in found}, {"Zip": ["zip.org", "zip.app"], "Zap": ["zap.org"], "New": ["github.com/new/new"]})
+        found, _ = b.build([], [], PLACES, {"add": [["Zip", "https://zip.org/"], ["Zap", "https://zap.org/"]]}, official=[("ZIP", ["https://zip.app/"]), ("Zap", ["https://www.zap.org/x"]), ("New", ["https://new.org/", "https://github.com/New/New"])])
+        self.assertEqual({a["n"]: a["s"] for a in found}, {"Zip": ["zip.org", "zip.app"], "Zap": ["zap.org"], "New": ["new.org", "github.com/new/new"]})
+        self.assertEqual({a["n"]: a.get("c") for a in found}, {"Zip": None, "Zap": None, "New": 1})
 
     def test_yaml_values(self):
         for text, value in {"'it''s'": "it's", '"a \\"b\\""': 'a "b"', "plain # note": "plain", "a#b": "a#b"}.items():

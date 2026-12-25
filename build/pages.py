@@ -43,6 +43,12 @@ def load():
     return programs, warnings["checked"]
 
 
+def official(program):
+    """All sites of a program: the one on its page, others it names, and the repository where it warns"""
+    repositories = [re.match(r"https://github\.com/[^/]+/[^/#]+", w["proof"]) for w in program["warnings"]]
+    return list(dict.fromkeys([program["site"], *program.get("more", []), *(r[0] for r in repositories if r)]))
+
+
 def warned(programs):
     """For the checker: address -> name, official site, source, who said it if not the project"""
     return {
@@ -127,6 +133,8 @@ def program_page(p, newest, checked, listed):
     body = [f"    <h1>What is the official site of {name}?</h1>",
             f'    <p class="lead">It is <strong>{escape(site)}</strong>.</p>',
             f'    <p><a class="go" href="{escape(p["site"])}" rel="noopener noreferrer">Open {escape(site)}</a></p>']
+    if "more" in p:
+        body.append(f'    <p>Also theirs: {join([escape(short(url)) for url in p["more"]])}.</p>')
     if p["warnings"]:
         body.append('    <div class="card warn"><h2>Not the official site</h2>' + "".join(f"<p>{warning_text(w)}</p>" for w in p["warnings"]) + f"<small>Looked up on {day(checked)}.</small></div>")
     elif "says" in p:
@@ -142,7 +150,7 @@ def program_page(p, newest, checked, listed):
     <p>You don't have to compare them yourself: <a href="../../#check={quote(p['name'])}">open the checker</a> and drop your file there. It knows older versions too, and the file stays on your computer.</p>""")
     own_words = "says" in p or any("by" not in w for w in p["warnings"])
     body.append(f"""    <h2>How this page knows</h2>
-    <p>{'The site is the one the project names itself.' if own_words else 'The site comes from the same list, which people review, and was checked by hand.'}{f" The list was read on {day(listed)}." if newest else ""}
+    <p>{'The site is the one the project names itself.' if own_words else 'The site comes from the same list, which people review.'}{f" The list was read on {day(listed)}." if newest else ""}
       This page isn't made by the people behind {name}. <a href="{REPOSITORY}/issues">Tell me</a> if something is wrong, or see <a href="../../fake-sites/">all fake sites</a>.</p>""")
     fakes = [a for w in p["warnings"] for a in w["not"]]
     title = f"Official site of {p['name']}: {site}" + (f" (not {fakes[0]})" if fakes else "")
@@ -163,15 +171,15 @@ def fake_sites_page(programs, checked):
         for p in with_warning)
     more = " ".join(f'<a href="../program/{p["slug"]}/">{escape(p["name"])}</a>' for p in sorted(programs.values(), key=lambda p: p["name"].lower()) if not p["warnings"])
     return page("fake-sites/", "List of fake download sites, with the source of each warning",
-                f"{count} addresses that look like the site of a program but aren't, such as {', '.join(with_warning[0]['warnings'][0]['not'])}. Each one links to the warning.",
+                f"{count} addresses that look like the site of a program but aren't, such as {with_warning[0]['warnings'][0]['not'][0]}. Each one links to the warning.",
                 f"""    <h1>Fake download sites</h1>
     <p class="lead">{count} addresses that look like the site of a program, but aren't.</p>
-    <p>Nearly all of these warnings come from the people who make the program. Each one links to its source. Some of the sites spread malware, others show ads or old versions, and what they offer can change any day.
+    <p>Nearly all of these warnings come from the people who make the program. Each one links to its source. Some of the sites spread malware, others show ads or old versions, and a few say themselves that they are unofficial. What they offer can change any day.
       All sources were last looked up on {day(checked)}.</p>
     <div class="wide"><table><thead><tr><th>Program</th><th>Not its site</th><th>Official site</th><th>Who says so</th></tr></thead><tbody>
 {rows}</tbody></table></div>
     <h2>Block them</h2>
-    <p>Add this address to the filter lists of uBlock Origin or AdGuard, or to Pi-hole: <code>{HOME}fake-sites.txt</code></p>
+    <p>Add this address to the filter lists of uBlock Origin, AdGuard Home or Pi-hole: <code>{HOME}fake-sites.txt</code></p>
     <h2>Is one missing?</h2>
     <p><a href="{REPOSITORY}/issues">Open an issue</a> with a link to where the project says so. The list is also <a href="{REPOSITORY}/blob/main/FAKE-SITES.md">on GitHub</a>.</p>
     <h2>Official sites of other programs</h2>
@@ -185,9 +193,9 @@ def markdown(programs, checked):
         for p in table(programs))
     return f"""# Fake download sites
 
-These addresses look like the site of a program, but aren't. Each one links to the warning, nearly always by the people who make the program. Last looked up on {day(checked)}.
+These addresses look like the site of a program, but aren't. Each one links to the warning, nearly always by the people who make the program. Some spread malware, others show ads or old versions, and a few say themselves that they are unofficial. Last looked up on {day(checked)}.
 
-To block them, add `{HOME}fake-sites.txt` to uBlock Origin, AdGuard or Pi-hole.
+To block them, add `{HOME}fake-sites.txt` to uBlock Origin, AdGuard Home or Pi-hole.
 
 One is missing? Add it to [build/warnings.json](build/warnings.json) with a link to where the project says so, or open an issue. This file is written by `python3 build/pages.py`.
 

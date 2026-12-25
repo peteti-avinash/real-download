@@ -18,7 +18,6 @@
     "site": "https://git-scm.com/"
   },
   "also": {
-    "PuTTY": ["https://putty.software/"],
     "ExifTool": ["https://exiftool.org/"],
     "Coze": ["https://www.coze.com/"],
     "Bandicam": ["https://www.bandicam.jp/", "https://www.bandicam.cn/"],

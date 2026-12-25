@@ -217,13 +217,16 @@ def build(manifests, casks, places, extra, homepages=lambda places: {}, known=()
                 item["s"] = list(dict.fromkeys([*item.get("s", []), *map(places.of, sites)]))
     for name, site in extra.get("add", []):
         out.append(entry(name, None, site, [], [], None, "", places))
-    for name, site in official:
-        # The site that a project names in its own warning counts, whatever the lists say
+    for name, sites in official:
+        # The sites that a project names in its own warning count, whatever the lists say
         found = [item for item in out if same(item["n"]) == same(name)]
         if not found:
-            out.append(entry(name, None, site, [], [], None, "", places))
-        elif not any(places.of(site) in item.get("s", []) for item in found):
-            found[0].setdefault("s", []).append(places.of(site))
+            # One file at most: whisper.com is no copy of a little known program named Whisper
+            found = [{**entry(name, None, sites[0], [], [], None, "", places), "c": 1}]
+            out.append(found[0])
+        for place in filter(None, map(places.of, sites)):
+            if not any(place in item.get("s", []) for item in found):
+                found[0].setdefault("s", []).append(place)
     add_homepages(out, homepages({place for app in out for place in [*app.get("s", []), *app.get("d", [])]}), places, known)
     return merge(out, hashes)
 
@@ -301,7 +304,7 @@ def main():
     warned = pages.warned(programs)
     newest = pages.Newest(programs, version_key)
     newest.add_casks(programs, casks)
-    official = [(p["name"], p["site"]) for p in programs.values() if p["warnings"]]
+    official = [(p["name"], pages.official(p)) for p in programs.values() if p["warnings"]]
     apps, hashes = build(newest.watch(read_winget(sys.stdin.buffer)), casks, places, extra, ask_github, set(sites), official)
     if len(apps) < args.min_apps:
         sys.exit(f"Only {len(apps)} programs found, expected at least {args.min_apps}")

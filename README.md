@@ -16,7 +16,7 @@ The file stays on your computer.
 
 ## Fake sites
 
-[FAKE-SITES.md](FAKE-SITES.md) lists fake download sites of Notepad++, PuTTY, Maccy, OrcaSlicer and about 60 other programs. Each one links to the warning, nearly always from the project itself. You can block them all in uBlock Origin, AdGuard or Pi-hole with this list:
+[FAKE-SITES.md](FAKE-SITES.md) lists sites that use the name of Notepad++, PuTTY, Maccy, OrcaSlicer and about 60 other programs, but aren't run by them. Each one links to the warning, nearly always from the project itself. You can block them all in uBlock Origin, AdGuard Home or Pi-hole with this list:
 
 ```
 https://peteti-avinash.github.io/real-download/fake-sites.txt

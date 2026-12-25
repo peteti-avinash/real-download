@@ -1,8 +1,8 @@
 # Fake download sites
 
-These addresses look like the site of a program, but aren't. Each one links to the warning, nearly always by the people who make the program. Last looked up on 26 December 2026.
+These addresses look like the site of a program, but aren't. Each one links to the warning, nearly always by the people who make the program. Some spread malware, others show ads or old versions, and a few say themselves that they are unofficial. Last looked up on 26 December 2026.
 
-To block them, add `https://peteti-avinash.github.io/real-download/fake-sites.txt` to uBlock Origin, AdGuard or Pi-hole.
+To block them, add `https://peteti-avinash.github.io/real-download/fake-sites.txt` to uBlock Origin, AdGuard Home or Pi-hole.
 
 One is missing? Add it to [build/warnings.json](build/warnings.json) with a link to where the project says so, or open an issue. This file is written by `python3 build/pages.py`.
 
@@ -17,11 +17,10 @@ One is missing? Add it to [build/warnings.json](build/warnings.json) with a link
 | Backrest | `backrest.org` | [github.com/garethgeorge/backrest](https://github.com/garethgeorge/backrest) | [the project](https://github.com/garethgeorge/backrest/issues/1376) |
 | Better xCloud | `betterxcloud.com`<br>`betterxcloud.net` | [github.com/redphx/better-xcloud](https://github.com/redphx/better-xcloud) | [the project](https://github.com/redphx/better-xcloud#readme) |
 | Catch2 | `catch2.org` | [github.com/catchorg/Catch2](https://github.com/catchorg/Catch2) | [the project](https://github.com/catchorg/Catch2/issues/3098) |
-| CircuiTikZ | `circuitikz.com` | [github.com/circuitikz/circuitikz](https://github.com/circuitikz/circuitikz) | [the project](https://github.com/circuitikz/circuitikz/issues/956) |
 | Czkawka | `czkawka.com`<br>`czkawka.net`<br>`czkawka.org`<br>`czkawka.cn`<br>`czkawka.app` | [github.com/qarmin/czkawka](https://github.com/qarmin/czkawka) | [the project](https://github.com/qarmin/czkawka/issues/1583) |
 | darktable | `darktable.app` | [darktable.org](https://www.darktable.org/) | [the project](https://github.com/darktable-org/darktable/issues/21653) |
 | Dear ImGui | `imgui.org` | [github.com/ocornut/imgui](https://github.com/ocornut/imgui) | [the project](https://github.com/ocornut/imgui/issues/9411) |
-| Detect It Easy | `detectiteasy.com` | [github.com/horsicq/Detect-It-Easy](https://github.com/horsicq/Detect-It-Easy) | [the project](https://github.com/horsicq/Detect-It-Easy#readme) |
+| Detect It Easy | `detectiteasy.com` | [detect-it-easy.github.io](https://detect-it-easy.github.io/) | [the project](https://github.com/horsicq/Detect-It-Easy#readme) |
 | DLSS 5 Bridge | `dlss5bridge.com` | [github.com/NIGos/dlss5-bridge](https://github.com/NIGos/dlss5-bridge) | [the project](https://github.com/NIGos/dlss5-bridge#readme) |
 | DLSS Swapper | `dlss-swapper.com` | [github.com/beeradmoore/dlss-swapper](https://github.com/beeradmoore/dlss-swapper) | [the project](https://github.com/beeradmoore/dlss-swapper/issues/833) |
 | Double Commander | `doublecommander.net` | [doublecmd.sourceforge.io](https://doublecmd.sourceforge.io/) | [the project](https://github.com/doublecmd/doublecmd/issues/2532) |
