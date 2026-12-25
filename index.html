@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is this the real download? Check a site or an installer</title>
+  <meta name="description" content="Fake download sites copy 7-Zip, VLC, KeePass and thousands of other programs. Paste a link or drop the installer to see whether it is the real one. Free, no account, nothing is uploaded.">
+  <link rel="canonical" href="https://peteti-avinash.github.io/real-download/">
+  <!-- The browser itself blocks this page from sending anything to another server. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="Is this the real download?">
+  <meta property="og:description" content="Paste a link or drop an installer to see whether it is the real one. Nothing is uploaded.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://peteti-avinash.github.io/real-download/">
+  <meta property="og:image" content="https://peteti-avinash.github.io/real-download/docs/example.png">
+  <meta property="og:image:alt" content="7zip.com is checked: it is not the listed site of 7-Zip, which is 7-zip.org">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="docs/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Is this the real download?</h1>
+    <p class="lead">Many fake sites copy well-known programs. Check before you install.</p>
+
+    <form id="form">
+      <label for="text">Paste a link, or type the name of a program</label>
+      <div class="row">
+        <input id="text" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="7zip.com" autofocus>
+        <button type="submit">Check</button>
+      </div>
+    </form>
+    <label id="drop" for="file"><strong>Already downloaded it?</strong> Drop the file here, or choose it. It stays on your computer.</label>
+    <input type="file" id="file" class="hidden">
+
+    <p id="examples">Try:
+      <button type="button" data-try="7zip.com">7zip.com</button>
+      <button type="button" data-try="https://obsproject.com/download">obsproject.com</button>
+      <button type="button" data-try="KeePass">KeePass</button>
+    </p>
+
+    <section id="result" aria-live="polite"></section>
+    <noscript><p>This page needs JavaScript to compare what you enter with the list.</p></noscript>
+
+    <section id="about">
+      <h2>How it works</h2>
+      <p>The page compares what you enter with two public lists: the one behind Microsoft's <a href="https://github.com/microsoft/winget-pkgs">winget</a>
+        for Windows, and <a href="https://formulae.brew.sh/cask/">Homebrew</a> for Mac. People review them, and they hold the website of each program and
+        a fingerprint (SHA-256) of its installers. For programs on GitHub, the website that the project names there counts too. <span id="numbers"></span></p>
+      <ul>
+        <li><strong>It is no virus scanner.</strong> It tells you whether something is what the lists say. A program that isn't in them can still be fine.</li>
+        <li><strong>Nothing is uploaded.</strong> What you enter and the file you choose are only looked at in your browser.</li>
+        <li><strong>Search results can be ads.</strong> The first result for a program's name isn't always its own site.</li>
+      </ul>
+      <p>Which websites are widely linked comes from the <a href="https://majestic.com/reports/majestic-million">Majestic Million</a> (CC BY 3.0).
+        The <a href="https://github.com/peteti-avinash/real-download#data-and-licences">licences of the lists</a> are on GitHub.</p>
+      <p>Something wrong or missing? <a href="https://github.com/peteti-avinash/real-download/issues">Tell me on GitHub</a>, where the source code is too.</p>
+    </section>
+  </main>
+</body>
+</html>

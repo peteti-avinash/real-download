@@ -1,0 +1,75 @@
+{
+  "AnyDesk.AnyDesk": {
+    "site": "https://anydesk.com/"
+  },
+  "Canva.Canva": {
+    "site": "https://www.canva.com/download/"
+  },
+  "Mojang.MinecraftLauncher": {
+    "site": "https://www.minecraft.net/download"
+  },
+  "Anthropic.Claude": {
+    "site": "https://claude.ai/download"
+  },
+  "OpenAI.ChatGPT": {
+    "site": "https://chatgpt.com/download"
+  },
+  "Git.Git": {
+    "site": "https://git-scm.com/"
+  },
+  "also": {
+    "ExifTool": ["https://exiftool.org/"],
+    "Coze": ["https://www.coze.com/"],
+    "Bandicam": ["https://www.bandicam.jp/", "https://www.bandicam.cn/"],
+    "GDevelop": ["https://gdevelop-app.com/"],
+    "Microsoft Edge": ["https://microsoftedge.com/"],
+    "PicPick": ["https://picpick.org/"],
+    "Discord": ["https://discordapp.com/", "https://discord.new/"],
+    "Cursor": ["https://cursor.sh/"],
+    "Notion": ["https://www.notion.so/"],
+    "Docker Desktop": ["https://docker.io/"],
+    "Telegram Desktop": ["https://telegram.me/"],
+    "Zoom Workplace": ["https://www.zoom.com/"],
+    "ILSpy": ["https://ilspy.net/"],
+    "QQ Music": ["https://qqmusic.com/"]
+  },
+  "add": [
+    ["Adobe After Effects", "https://www.adobe.com/products/aftereffects.html"],
+    ["Adobe Illustrator", "https://www.adobe.com/products/illustrator.html"],
+    ["Adobe Lightroom", "https://www.adobe.com/products/photoshop-lightroom.html"],
+    ["Adobe Photoshop", "https://www.adobe.com/products/photoshop.html"],
+    ["Adobe Premiere Pro", "https://www.adobe.com/products/premiere.html"],
+    ["AppCleaner", "https://freemacsoft.net/appcleaner/"],
+    ["AutoCAD", "https://www.autodesk.com/products/autocad/overview"],
+    ["CapCut", "https://www.capcut.com/"],
+    ["Cheat Engine", "https://www.cheatengine.org/"],
+    ["Cisco Secure Client (AnyConnect)", "https://www.cisco.com/site/us/en/products/security/secure-client/index.html"],
+    ["CrossOver", "https://www.codeweavers.com/crossover"],
+    ["DaVinci Resolve", "https://www.blackmagicdesign.com/products/davinciresolve"],
+    ["DeepSeek", "https://www.deepseek.com/"],
+    ["Exodus", "https://www.exodus.com/"],
+    ["FileZilla", "https://filezilla-project.org/"],
+    ["FortiClient", "https://www.fortinet.com/support/product-downloads"],
+    ["Fortnite", "https://www.fortnite.com/"],
+    ["GeForce Experience", "https://www.nvidia.com/en-us/geforce/geforce-experience/"],
+    ["Grok", "https://grok.com/"],
+    ["Homebrew", "https://brew.sh/"],
+    ["HP Smart", "https://www.hpsmart.com/"],
+    ["Kaspersky", "https://www.kaspersky.com/"],
+    ["LDPlayer", "https://www.ldplayer.net/"],
+    ["Ledger Wallet", "https://www.ledger.com/"],
+    ["LINE", "https://line.me/"],
+    ["MEmu Play", "https://www.memuplay.com/"],
+    ["MetaMask", "https://metamask.io/"],
+    ["Microsoft Office", "https://www.office.com/"],
+    ["Midjourney", "https://www.midjourney.com/"],
+    ["MSI Afterburner", "https://www.msi.com/Landing/afterburner/graphics-cards"],
+    ["NoxPlayer", "https://www.bignox.com/"],
+    ["NVIDIA App", "https://www.nvidia.com/en-us/software/nvidia-app/"],
+    ["Riot Client", "https://www.riotgames.com/"],
+    ["RustDesk", "https://rustdesk.com/"],
+    ["VMware Workstation", "https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion"],
+    ["WhatsApp", "https://www.whatsapp.com/download"],
+    ["µTorrent", "https://www.utorrent.com/"]
+  ]
+}
