@@ -19,6 +19,7 @@ import time
 from urllib.parse import urlsplit
 
 import homepages
+import pages
 
 HERE = pathlib.Path(__file__).parent
 FIELD = re.compile(
@@ -168,7 +169,7 @@ def merge(apps, hashes):
     return [{k: v for k, v in app.items() if v} for app in merged], files
 
 
-def build(manifests, casks, places, extra, homepages=lambda places: {}, known=()):
+def build(manifests, casks, places, extra, homepages=lambda places: {}, known=(), official=()):
     apps, names, hashes = {}, {}, collections.defaultdict(list)
     for m in manifests:
         key = m.get("PackageIdentifier")
@@ -216,6 +217,13 @@ def build(manifests, casks, places, extra, homepages=lambda places: {}, known=()
                 item["s"] = list(dict.fromkeys([*item.get("s", []), *map(places.of, sites)]))
     for name, site in extra.get("add", []):
         out.append(entry(name, None, site, [], [], None, "", places))
+    for name, site in official:
+        # The site that a project names in its own warning counts, whatever the lists say
+        found = [item for item in out if same(item["n"]) == same(name)]
+        if not found:
+            out.append(entry(name, None, site, [], [], None, "", places))
+        elif not any(places.of(site) in item.get("s", []) for item in found):
+            found[0].setdefault("s", []).append(places.of(site))
     add_homepages(out, homepages({place for app in out for place in [*app.get("s", []), *app.get("d", [])]}), places, known)
     return merge(out, hashes)
 
@@ -266,6 +274,7 @@ def main():
     parser.add_argument("--suffixes", required=True)
     parser.add_argument("--sites", required=True, help="the first lines of https://downloads.majestic.com/majestic_million.csv")
     parser.add_argument("--out", required=True)
+    parser.add_argument("--pages", help="where to write the pages of single programs, if not to --out")
     parser.add_argument("--homepages", help="where to keep the websites that GitHub repositories name; asks GitHub when the file is missing (needs GITHUB_TOKEN)")
     parser.add_argument("--min-apps", type=int, default=0, help="fail when fewer programs than this are found")
     parser.add_argument("--min-homepages", type=int, default=0, help="the same for the websites from GitHub")
@@ -288,7 +297,12 @@ def main():
         return answer
 
     sites = [row.split(",")[2] for row in pathlib.Path(args.sites).read_text("utf-8").splitlines()[1:]]
-    apps, hashes = build(read_winget(sys.stdin.buffer), casks, places, extra, ask_github, set(sites))
+    programs, checked = pages.load()
+    warned = pages.warned(programs)
+    newest = pages.Newest(programs, version_key)
+    newest.add_casks(programs, casks)
+    official = [(p["name"], p["site"]) for p in programs.values() if p["warnings"]]
+    apps, hashes = build(newest.watch(read_winget(sys.stdin.buffer)), casks, places, extra, ask_github, set(sites), official)
     if len(apps) < args.min_apps:
         sys.exit(f"Only {len(apps)} programs found, expected at least {args.min_apps}")
 
@@ -306,8 +320,17 @@ def main():
     built = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     for n in range(256):
         (out / "files" / f"{n:02x}.txt").write_text("\n".join([built, *shards[f"{n:02x}"]]) + "\n", "utf-8")
-    (out / "apps.json").write_text(json.dumps({"built": built, "files": len(hashes), "shared": places.shared, "apps": apps}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    (out / "apps.json").write_text(json.dumps({"built": built, "files": len(hashes), "shared": places.shared, "warned": warned, "apps": apps}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"{len(apps)} programs, {len(hashes)} files")
+
+    for app in apps:
+        for place in [*app.get("s", []), *app.get("d", [])]:
+            if domain_of(place) in warned:
+                print(f"Look at this: {place} is listed for {app['n']}, but {warned[domain_of(place)][0]} warns about it")
+    listed_sites = {place for app in apps for place in app.get("s", [])}
+    left_out = pages.write(pathlib.Path(args.pages or args.out), programs, checked, newest, built[:10], lambda p: places.of(p["site"]) in listed_sites)
+    if left_out:
+        print("No page, because the lists name another site: " + ", ".join(left_out))
 
 
 if __name__ == "__main__":

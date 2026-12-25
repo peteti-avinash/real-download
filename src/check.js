@@ -47,6 +47,7 @@ export class Checker {
   constructor(data, known = []) {
     this.apps = data.apps;
     this.known = new Set(known);
+    this.warned = new Map(Object.entries(data.warned ?? {}));
     this.shared = Object.entries(data.shared);
     this.places = new Map();
     this.domains = new Map();
@@ -101,7 +102,7 @@ export class Checker {
   }
 
   /**
-   * verdict: 'site' (belongs to the listed site), 'source' (the lists download from here), 'anyone' (anyone can publish here),
+   * verdict: 'warned' (the project, or somebody it can be read at, warns about it), 'site' (belongs to the listed site), 'source' (the lists download from here), 'anyone' (anyone can publish here),
    * 'related' (not listed, but under the domain of a listed site), 'forward' (leads somewhere else), 'similar' (not listed, but close to a listed program),
    * 'known' (not listed, but a well-known website), 'unlisted'
    */
@@ -136,6 +137,11 @@ export class Checker {
     }
 
     const labels = host.split('.');
+    const warned = labels.map((_, i) => labels.slice(i).join('.')).find((rest) => this.warned.has(rest));
+    if (warned) {
+      const [name, site, source, by] = this.warned.get(warned);
+      return { ...result, verdict: 'warned', place: warned, warning: { name, site, source, by } };
+    }
     const exact = this.places.get(bare);
     if (exact) return this.#listed(result, bare, exact);
     // Below a listed site is mostly the same owner, but not always: some give every user an address

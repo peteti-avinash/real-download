@@ -43,6 +43,9 @@ try {
   await page.click('[data-try="7zip.com"]');
   await says("This isn't the listed site of 7-Zip");
   assert.equal(await page.locator('.card .go').getAttribute('href'), 'https://www.7-zip.org/');
+  await enter('notepad.plus');
+  await says("Don't download from notepad.plus");
+  assert.deepEqual(await page.locator('.card a').evaluateAll((links) => links.map((a) => a.href)), ['https://notepad-plus-plus.org/news/help-to-take-down-parasite-site', 'https://notepad-plus-plus.org/']);
   await enter('https://obsproject.com/download');
   await says('obsproject.com is the listed site');
   await enter('KeePass');

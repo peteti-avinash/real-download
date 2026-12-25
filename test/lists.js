@@ -3,6 +3,10 @@ export const lists = {
   built: '2026-01-01T00:00:00Z',
   files: 2,
   shared: { 'sites.google.com': 0, 'github.com': 2, 'sourceforge.net': 2, 'github.io': 0 },
+  warned: {
+    'notepad.plus': ['Notepad++', 'https://notepad-plus-plus.org/', 'https://notepad-plus-plus.org/news/help-to-take-down-parasite-site'],
+    'fake-7-zip.example': ['7-Zip', 'https://www.7-zip.org/', 'https://example.org/report', 'Example Security'],
+  },
   apps: [
     { n: '7-Zip', p: 'Igor Pavlov', u: 'https://www.7-zip.org/', s: ['7-zip.org'], o: 'wm', c: 40 },
     { n: 'PuTTY', p: 'Simon Tatham', u: 'https://www.chiark.greenend.org.uk/~sgtatham/putty/', s: ['chiark|greenend.org.uk/~sgtatham'], d: ['the|earth.li'], o: 'w', c: 40 },

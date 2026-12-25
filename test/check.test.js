@@ -22,6 +22,18 @@ test('the listed site, however it is written', () => {
   expect('site', 'Stackless Python', ['https://github.com/Stackless-Dev/stackless.git', 'github.com/stackless-dev/stackless/releases']);
 });
 
+test('addresses that a project warns about', () => {
+  for (const address of ['notepad.plus', 'https://www.notepad.plus/downloads', 'dl.notepad.plus', 'NOTEPAD.PLUS.']) {
+    const r = check(address);
+    assert.equal(r.verdict, 'warned', address);
+    assert.equal(r.place, 'notepad.plus');
+    assert.equal(r.warning.name, 'Notepad++');
+  }
+  assert.equal(check('fake-7-zip.example').warning.by, 'Example Security');
+  assert.equal(check('https://www.google.com/url?q=https://notepad.plus/').next.verdict, 'warned');
+  for (const address of ['mynotepad.plus', 'notepad.plus.example.com']) assert.notEqual(check(address).verdict, 'warned', address);
+});
+
 test('where the lists download from', () => {
   expect('source', 'PuTTY', ['https://the.earth.li/putty/latest/w64/putty.exe']);
   expect('source', 'OBS Studio', ['https://github.com/obsproject/obs-studio/releases/download/1/a.exe']);

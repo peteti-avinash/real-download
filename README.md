@@ -14,6 +14,14 @@ Search for 7-Zip, VLC or KeePass and you can end up on a fake site. Here you can
 
 The file stays on your computer.
 
+## Fake sites
+
+[FAKE-SITES.md](FAKE-SITES.md) lists fake download sites of Notepad++, PuTTY, Maccy, OrcaSlicer and about 60 other programs. Each one links to the warning, nearly always from the project itself. You can block them all in uBlock Origin, AdGuard or Pi-hole with this list:
+
+```
+https://peteti-avinash.github.io/real-download/fake-sites.txt
+```
+
 ## How it knows
 
 It looks in the lists behind [winget](https://github.com/microsoft/winget-pkgs) (Windows) and [Homebrew](https://github.com/Homebrew/homebrew-cask) (Mac), about 20,000 programs. They are updated every day.
@@ -22,7 +30,7 @@ It is not a virus scanner. "Not in the lists" does not mean a site is bad, and a
 
 ## Something wrong or missing?
 
-Open an issue, or add it to [build/corrections.json](build/corrections.json).
+Open an issue, or add it to [build/corrections.json](build/corrections.json). Fake sites go in [build/warnings.json](build/warnings.json).
 
 ## Run it yourself
 

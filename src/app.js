@@ -50,6 +50,13 @@ function address(r, apps) {
   const spelled = r.written ? p(`This address uses special letters. Its real spelling is ${r.written}.`) : null;
   const disguise = r.disguise ? p('The part before the @ is only for show. The link leads to ', bold(r.host), '.') : null;
   switch (r.verdict) {
+    case 'warned': {
+      const { name, site, source, by } = r.warning;
+      const read = make('a', { href: source, rel: 'noopener noreferrer', textContent: by ? 'Read the report' : 'Read it at the source' });
+      return card('warn', `Don't download from ${r.place}`,
+        by ? p(`${by} reported fake downloads of `, bold(name), ' on this address. ', read, '.') : p('The people behind ', bold(name), ' warn that this address is not theirs. ', read, '.'), disguise, spelled,
+        p('The official site is ', bold(bare(site)), '.'), link({ u: site }));
+    }
     case 'forward':
       return card('', 'This link leads somewhere else',
         p(r.target ? 'It forwards to another address, which is checked below.' : `${r.host} only forwards people, and the link doesn't show where to. Open it only if you trust who sent it, then check the address you end up on.`));

@@ -33,9 +33,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python3 build/build_data.py --cask lists/cask.json --suffixes lists/suffixes.dat --sites lists/sites.csv \
-            --homepages lists/homepages.json --min-apps 18000 --min-homepages 2000 --out data < lists/winget.tar.gz
           mkdir site
+          python3 build/build_data.py --pages site --cask lists/cask.json --suffixes lists/suffixes.dat --sites lists/sites.csv \
+            --homepages lists/homepages.json --min-apps 18000 --min-homepages 2000 --out data < lists/winget.tar.gz
           cp -r index.html src docs data LICENSE LICENSES.md site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
